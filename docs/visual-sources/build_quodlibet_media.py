@@ -1,4 +1,8 @@
-"""Generate Quodlibet light/dark SVG visual assets from real bundled data; Python stdlib only."""
+"""Build Quodlibet's modular SVG masthead, keycap pills, and clickable cartridge strips.
+
+Pure Python standard library only. Add a new entry to CARTRIDGES and re-run this
+script whenever a new skill, CLI script, or experimental prototype joins the repo.
+"""
 from __future__ import annotations
 
 import csv
@@ -8,404 +12,368 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
 MEDIA = ROOT / "docs" / "media"
+CARDS_DIR = MEDIA / "cards"
+PILLS_DIR = MEDIA / "pills"
 
-FONT_SANS = "'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif"
-FONT_DISPLAY = "'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif"
-FONT_MONO = "'JetBrains Mono', Consolas, 'SFMono-Regular', monospace"
-
-
-def esc(text: object) -> str:
-    return escape(str(text))
+FONT_SANS = "'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif"
+FONT_DISPLAY = "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"
+FONT_MONO = "'JetBrains Mono', 'SFMono-Regular', Consolas, monospace"
 
 
-def load_standardized_matrix() -> list[list[float]]:
+CARTRIDGES: list[dict[str, str]] = [
+    {
+        "slot": "01",
+        "slug": "anylogic-native-modeling",
+        "runtime": "PYTHON 3 · ANYLOGIC 8.9",
+        "summary": "盘点 .alp 道路对象、车道引用与资源路径 —— 先取静态审计证据，严分静态检查与真机仿真验收",
+        "command": "python skills/anylogic-native-modeling/scripts/inspect_model.py model.alp --json",
+        "accent_key": "klein",
+        "viz": "alp",
+        "cta": "OPEN SKILL ↗",
+    },
+    {
+        "slot": "02",
+        "slug": "r-academic-plots",
+        "runtime": "R · GGPLOT2 · STANDALONE",
+        "summary": "内置学术主题、五套色板与合成数据，零私人书库依赖同步导出 -clean 净图与 -annotated 说明图",
+        "command": "Rscript --vanilla skills/r-academic-plots/scripts/render_heatmap_gallery.R --output=output/heatmaps",
+        "accent_key": "mint",
+        "viz": "matrix",
+        "cta": "OPEN SKILL ↗",
+    },
+    {
+        "slot": "03",
+        "slug": "pdf-to-notes",
+        "runtime": "PYTHON 3 · PYMUPDF / POPPLER",
+        "summary": "先按页 probe 文字层再分流抽取、原页渲染与局部放大 —— 保留 ## pN 页码锚点，渲染不冒充 OCR",
+        "command": "python skills/pdf-to-notes/scripts/pdf_tools.py probe docs/media/field-notes.pdf",
+        "accent_key": "vermilion",
+        "viz": "pages",
+        "cta": "OPEN SKILL ↗",
+    },
+]
+
+
+def esc(value: object) -> str:
+    return escape(str(value))
+
+
+def load_z_matrix() -> list[list[float]]:
     tsv_path = ROOT / "skills" / "r-academic-plots" / "examples" / "heatmap_demo.tsv"
     with tsv_path.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.reader(handle, delimiter="\t"))
-    numeric = [[float(cell) for cell in row[1:]] for row in rows[1:]]
-    cols = list(zip(*numeric))
-    means = [statistics.mean(col) for col in cols]
-    stdevs = [statistics.stdev(col) for col in cols]
+    values = [[float(cell) for cell in row[1:]] for row in rows[1:]]
+    cols = list(zip(*values))
+    means = [statistics.mean(c) for c in cols]
+    stdevs = [statistics.stdev(c) for c in cols]
     return [
-        [(val - means[idx]) / stdevs[idx] for idx, val in enumerate(row)]
-        for row in numeric
+        [(val - means[i]) / stdevs[i] for i, val in enumerate(row)]
+        for row in values
     ]
 
 
-def z_to_hex(z: float, dark: bool) -> str:
-    clamped = max(-1.6, min(1.6, z)) / 1.6
-    if dark:
-        low = (183, 108, 116)
-        mid = (46, 58, 82)
-        high = (56, 189, 248)
-    else:
-        low = (205, 122, 118)
-        mid = (229, 232, 242)
-        high = (67, 97, 168)
-    left, right, ratio = (low, mid, clamped + 1.0) if clamped <= 0 else (mid, high, clamped)
-    rgb = [round(a + (b - a) * ratio) for a, b in zip(left, right)]
-    return "#" + "".join(f"{channel:02X}" for channel in rgb)
-
-
-def theme_tokens(dark: bool) -> dict[str, str]:
+def palette(dark: bool) -> dict[str, str]:
     if dark:
         return {
-            "bg0": "#0B1120",
-            "bg1": "#0F172A",
-            "bg2": "#131C31",
-            "border": "#334155",
-            "grid": "#334155",
-            "grid_op": "0.42",
-            "glow_a": "#14B8A6",
-            "glow_b": "#818CF8",
-            "glow_op": "0.09",
-            "card0": "#1E293B",
-            "card1": "#0F172A",
-            "card_op0": "0.90",
-            "card_op1": "0.94",
-            "subbox": "#0B1324",
-            "subbox_stroke": "#283548",
-            "ink": "#F8FAFC",
-            "ink2": "#CBD5E1",
-            "muted": "#94A3B8",
-            "strip_bg": "#1E293B",
-            "strip_stroke": "#334155",
-            "teal": "#2DD4BF",
-            "teal_ink": "#5EEAD4",
-            "teal_bg": "#134E4A",
-            "teal_stroke": "#0D9488",
-            "blue": "#38BDF8",
-            "blue_ink": "#93C5FD",
-            "blue_bg": "#1E3A8A",
-            "blue_stroke": "#2563EB",
-            "violet": "#A78BFA",
-            "violet_ink": "#DDD6FE",
-            "violet_bg": "#3B0764",
-            "violet_stroke": "#7C3AED",
-            "amber": "#FBBF24",
-            "amber_ink": "#FDE68A",
-            "amber_bg": "#451A03",
-            "amber_stroke": "#D97706",
-            "chip_bg": "#172033",
-            "chip_stroke": "#334155",
-            "page_bg": "#1E293B",
-            "page_line": "#94A3B8",
+            "chassis": "#09090D",
+            "surface": "#0E0F16",
+            "recess": "#06060A",
+            "border": "#242636",
+            "hairline": "#1B1D2B",
+            "ink": "#F4F5FA",
+            "ink2": "#B4B8CC",
+            "muted": "#686D85",
+            "klein": "#4758FF",
+            "klein_bg": "#14183E",
+            "klein_ink": "#8E9BFF",
+            "mint": "#2EE6B8",
+            "mint_bg": "#0D2923",
+            "mint_ink": "#6BF5D1",
+            "vermilion": "#FF5A26",
+            "vermilion_bg": "#31150D",
+            "vermilion_ink": "#FF9470",
+            "key_bg": "#151724",
+            "key_border": "#2D3148",
         }
     return {
-        "bg0": "#FAFBFD",
-        "bg1": "#F3F6FB",
-        "bg2": "#EEF4FF",
-        "border": "#CBD5E1",
-        "grid": "#CBD5E1",
-        "grid_op": "0.52",
-        "glow_a": "#0D9488",
-        "glow_b": "#6366F1",
-        "glow_op": "0.06",
-        "card0": "#FFFFFF",
-        "card1": "#F8FAFC",
-        "card_op0": "0.97",
-        "card_op1": "0.97",
-        "subbox": "#F1F5F9",
-        "subbox_stroke": "#E2E8F0",
-        "ink": "#0F172A",
-        "ink2": "#334155",
-        "muted": "#64748B",
-        "strip_bg": "#E2E8F0",
-        "strip_stroke": "#CBD5E1",
-        "teal": "#0F766E",
-        "teal_ink": "#0F766E",
-        "teal_bg": "#CCFBF1",
-        "teal_stroke": "#5EEAD4",
-        "blue": "#1D4ED8",
-        "blue_ink": "#1D4ED8",
-        "blue_bg": "#DBEAFE",
-        "blue_stroke": "#93C5FD",
-        "violet": "#6D28D9",
-        "violet_ink": "#6D28D9",
-        "violet_bg": "#EDE9FE",
-        "violet_stroke": "#C4B5FD",
-        "amber": "#B45309",
-        "amber_ink": "#B45309",
-        "amber_bg": "#FEF3C7",
-        "amber_stroke": "#FCD34D",
-        "chip_bg": "#FFFFFF",
-        "chip_stroke": "#CBD5E1",
-        "page_bg": "#FFFFFF",
-        "page_line": "#64748B",
+        "chassis": "#FAFAFC",
+        "surface": "#FFFFFF",
+        "recess": "#F1F2F7",
+        "border": "#DCDCE6",
+        "hairline": "#E6E7F0",
+        "ink": "#0A0A0F",
+        "ink2": "#2E3140",
+        "muted": "#6B7086",
+        "klein": "#2938FF",
+        "klein_bg": "#EBEEFF",
+        "klein_ink": "#202EE0",
+        "mint": "#009E73",
+        "mint_bg": "#E3F8F1",
+        "mint_ink": "#007A58",
+        "vermilion": "#EB4310",
+        "vermilion_bg": "#FFEBE5",
+        "vermilion_ink": "#C93306",
+        "key_bg": "#FFFFFF",
+        "key_border": "#CFCFD9",
     }
 
 
-def build_hero_svg(z_matrix: list[list[float]], dark: bool) -> str:
-    t = theme_tokens(dark)
-    pill_fill_op = "0.60" if dark else "1.0"
+def led_color(z_val: float, dark: bool) -> str:
+    u = max(-1.6, min(1.6, z_val)) / 1.6
+    if dark:
+        low = (255, 90, 38)     # Signal vermilion
+        mid = (36, 40, 62)      # Dimmed obsidian LED
+        high = (58, 242, 197)   # Phosphor mint
+        if u > 0.05:
+            high = (71, 88, 255) if u < 0.65 else (46, 230, 184)
+    else:
+        low = (235, 67, 16)
+        mid = (214, 217, 228)
+        high = (41, 56, 255)
+    a, b, f = (low, mid, u + 1.0) if u <= 0 else (mid, high, u)
+    rgb = [round(x + (y - x) * f) for x, y in zip(a, b)]
+    return "#" + "".join(f"{c:02X}" for c in rgb)
 
-    # Build 6x5 heatmap cells inside Card 2 visual box
-    heat_cells: list[str] = []
-    cell_w, cell_h, gap = 17.0, 10.2, 1.8
-    start_x, start_y = 12.0, 9.0
-    for r_idx, row in enumerate(z_matrix):
-        for c_idx, z_val in enumerate(row):
-            cx = start_x + c_idx * (cell_w + gap)
-            cy = start_y + r_idx * (cell_h + gap)
-            color = z_to_hex(z_val, dark)
-            heat_cells.append(
-                f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell_w:.1f}" height="{cell_h:.1f}" rx="2" fill="{color}"/>'
+
+def build_masthead(z_matrix: list[list[float]], dark: bool) -> str:
+    p = palette(dark)
+    leds: list[str] = []
+    for r_i, row in enumerate(z_matrix):
+        for c_i, z_val in enumerate(row):
+            cx = 898 + c_i * 20
+            cy = 63 + r_i * 13
+            leds.append(
+                f'<rect x="{cx}" y="{cy}" width="13" height="8.5" rx="2" fill="{led_color(z_val, dark)}"/>'
             )
 
-    # Build 3 page thumbnails inside Card 3 visual box
-    pages_svg: list[str] = []
-    for idx in range(3):
-        px = 12 + idx * 41
-        py = 11
-        stroke = t["violet_stroke"] if idx == 2 else t["chip_stroke"]
-        pages_svg.append(
-            f'<rect x="{px}" y="{py}" width="35" height="64" rx="4" fill="{t["page_bg"]}" stroke="{stroke}" stroke-width="1.1"/>'
-            f'<text x="{px + 5}" y="{py + 12}" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" fill="{t["muted"]}">P{idx + 1}</text>'
+    bars: list[str] = []
+    for idx, h in enumerate((10, 16, 7, 16, 12, 16, 6, 14, 16, 9, 16, 11, 16)):
+        bx = 1018 + idx * 8
+        bars.append(
+            f'<line x1="{bx}" y1="{132 - h}" x2="{bx}" y2="132" stroke="{p["muted"]}" stroke-opacity="0.55" stroke-width="2"/>'
         )
-        if idx < 2:
-            for line_i, width in enumerate((23, 18, 24, 16, 21)):
-                ly = py + 21 + line_i * 8
-                pages_svg.append(
-                    f'<line x1="{px + 5}" y1="{ly}" x2="{px + 5 + width}" y2="{ly}" stroke="{t["page_line"]}" stroke-width="2" stroke-linecap="round"/>'
-                )
-        else:
-            pages_svg.append(
-                f'<rect x="{px + 5}" y="{py + 19}" width="25" height="10" rx="2" fill="{t["teal"]}" fill-opacity="0.8"/>'
-                f'<rect x="{px + 5}" y="{py + 33}" width="18" height="10" rx="2" fill="{t["blue"]}" fill-opacity="0.8"/>'
-                f'<rect x="{px + 5}" y="{py + 47}" width="25" height="10" rx="2" fill="{t["violet"]}" fill-opacity="0.85"/>'
-            )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 416" width="1200" height="416" role="img" aria-label="Quodlibet：个人 Agent 技能、科研工具与奇思造物工坊">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{t["bg0"]}"/>
-      <stop offset="55%" stop-color="{t["bg1"]}"/>
-      <stop offset="100%" stop-color="{t["bg2"]}"/>
-    </linearGradient>
-    <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t["teal"]}"/>
-      <stop offset="55%" stop-color="{t["blue"]}"/>
-      <stop offset="100%" stop-color="{t["violet"]}"/>
-    </linearGradient>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{t["card0"]}" stop-opacity="{t["card_op0"]}"/>
-      <stop offset="100%" stop-color="{t["card1"]}" stop-opacity="{t["card_op1"]}"/>
-    </linearGradient>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="{t["grid"]}" stroke-width="0.65" stroke-opacity="{t["grid_op"]}"/>
-    </pattern>
-  </defs>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 204" width="1200" height="204" role="img" aria-label="QUODLIBET — Agent skills, research scripts, and experimental contraptions">
+  <rect x="1" y="1" width="1198" height="202" rx="12" fill="{p["chassis"]}" stroke="{p["border"]}" stroke-width="1.5"/>
 
-  <!-- Outer Blueprint Canvas -->
-  <rect x="2" y="2" width="1196" height="412" rx="22" fill="url(#bg)" stroke="{t["border"]}" stroke-width="1.5"/>
-  <rect x="2" y="2" width="1196" height="412" rx="22" fill="url(#grid)"/>
+  <!-- Top Machined Registration Rail -->
+  <line x1="1" y1="31" x2="1199" y2="31" stroke="{p["hairline"]}" stroke-width="1"/>
+  <circle cx="24" cy="16" r="3.2" fill="{p["klein"]}"/>
+  <circle cx="36" cy="16" r="3.2" fill="{p["mint"]}"/>
+  <circle cx="48" cy="16" r="3.2" fill="{p["vermilion"]}"/>
+  <text x="66" y="20" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{p["muted"]}" letter-spacing="1.2">QUODLIBET // MODULAR INSTRUMENT RACK</text>
+  <text x="1174" y="20" text-anchor="end" font-family="{FONT_MONO}" font-size="10" font-weight="600" fill="{p["muted"]}" letter-spacing="1">LATIN: QUOD + LIBET  [OPEN EDITION]</text>
 
-  <!-- Ambient Glows -->
-  <circle cx="150" cy="76" r="170" fill="{t["glow_a"]}" fill-opacity="{t["glow_op"]}"/>
-  <circle cx="1030" cy="340" r="195" fill="{t["glow_b"]}" fill-opacity="{t["glow_op"]}"/>
-
-  <!-- Left Column: Brand Wordmark, Etymology & Shelf Taxonomy -->
-  <rect x="46" y="34" width="346" height="28" rx="14" fill="{t["teal_bg"]}" fill-opacity="{pill_fill_op}" stroke="{t["teal_stroke"]}" stroke-opacity="0.65" stroke-width="1"/>
-  <circle cx="63" cy="48" r="4.5" fill="{t["teal"]}"/>
-  <text x="77" y="52.5" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["teal_ink"]}" letter-spacing="0.7">OPEN ATELIER  ·  SKILLS &amp; CONTRAPTIONS</text>
-
-  <text x="44" y="116" font-family="{FONT_DISPLAY}" font-size="56" font-weight="800" fill="{t["ink"]}" letter-spacing="-1.4">Quodlibet</text>
-  <text x="47" y="145" font-family="{FONT_MONO}" font-size="13" font-weight="600" fill="url(#brandGrad)">quod·li·bet  /ˈkwɒdlɪbɛt/  ·  Latin: “whatever pleases”</text>
-
-  <text x="46" y="182" font-family="{FONT_SANS}" font-size="20" font-weight="800" fill="{t["ink"]}">个人 Agent 技能、科研工具与奇思造物工坊</text>
-  <text x="46" y="212" font-family="{FONT_SANS}" font-size="13.5" fill="{t["ink2"]}">收纳<tspan font-weight="700" fill="{t["ink"]}">自包含的 Agent Skills</tspan>、<tspan font-weight="700" fill="{t["ink"]}">确定性校验脚本</tspan>与<tspan font-weight="700" fill="{t["ink"]}">兴之所至的实验原型</tspan>。</text>
-  <text x="46" y="236" font-family="{FONT_SANS}" font-size="13.5" fill="{t["muted"]}">每件造物独立成篇、明示能力边界 —— 按需单取，随手入架，自由生长。</text>
-
-  <!-- 3 Extensible Shelf Archetypes (No hardcoded item count) -->
-  <g transform="translate(46, 260)">
-    <rect x="0" y="0" width="152" height="74" rx="13" fill="url(#cardBg)" stroke="{t["border"]}" stroke-width="1.2"/>
-    <text x="14" y="23" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["teal"]}">SHELF · SKILLS</text>
-    <text x="14" y="45" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t["ink"]}">Agent 技能卡带</text>
-    <text x="14" y="63" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">SKILL.md + 可复核脚本</text>
-
-    <rect x="164" y="0" width="152" height="74" rx="13" fill="url(#cardBg)" stroke="{t["border"]}" stroke-width="1.2"/>
-    <text x="178" y="23" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["blue"]}">SHELF · TOOLS</text>
-    <text x="178" y="45" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t["ink"]}">科研与工程小工具</text>
-    <text x="178" y="63" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">探针 · 绘图 · 静态审计</text>
-
-    <rect x="328" y="0" width="152" height="74" rx="13" fill="url(#cardBg)" stroke="{t["border"]}" stroke-width="1.2"/>
-    <text x="342" y="23" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["violet"]}">SHELF · CURIOSA</text>
-    <text x="342" y="45" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t["ink"]}">野生脑洞与原型</text>
-    <text x="342" y="63" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">即兴实验 · 开放插槽</text>
+  <!-- Left Polyphonic Counterpoint Emblem (3 Crossing Voices) -->
+  <g transform="translate(26, 48)">
+    <rect x="0" y="0" width="84" height="84" rx="14" fill="{p["surface"]}" stroke="{p["border"]}" stroke-width="1.3"/>
+    <path d="M 15 23 C 38 23, 44 61, 69 61" fill="none" stroke="{p["klein"]}" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M 15 61 C 38 61, 44 23, 69 23" fill="none" stroke="{p["vermilion"]}" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M 15 42 H 69" fill="none" stroke="{p["mint"]}" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="15" cy="23" r="3.2" fill="{p["klein"]}"/>
+    <circle cx="69" cy="61" r="3.2" fill="{p["klein"]}"/>
+    <circle cx="15" cy="61" r="3.2" fill="{p["vermilion"]}"/>
+    <circle cx="69" cy="23" r="3.2" fill="{p["vermilion"]}"/>
+    <circle cx="42" cy="42" r="4" fill="{p["chassis"]}" stroke="{p["mint"]}" stroke-width="2.4"/>
   </g>
 
-  <!-- Host Strip -->
-  <g transform="translate(46, 349)">
-    <rect x="0" y="0" width="480" height="35" rx="10" fill="{t["strip_bg"]}" fill-opacity="0.72" stroke="{t["strip_stroke"]}" stroke-width="1"/>
-    <text x="15" y="22" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="{t["ink2"]}">Hosts:  Codex  ·  Claude Code  ·  Cursor  ·  Antigravity  ·  CLI</text>
-  </g>
+  <!-- Wordmark + Phonetic Gloss -->
+  <text x="130" y="94" font-family="{FONT_DISPLAY}" font-size="48" font-weight="900" fill="{p["ink"]}" letter-spacing="1.6">QUODLIBET</text>
+  <rect x="466" y="66" width="252" height="25" rx="5" fill="{p["klein_bg"]}" stroke="{p["klein"]}" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="478" y="83" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{p["klein_ink"]}">/ˈkwɒdlɪbɛt/ · whatever pleases</text>
 
-  <!-- ================= RIGHT 2x2 MODULAR BENTO RACK ================= -->
+  <text x="132" y="127" font-family="{FONT_SANS}" font-size="15.5" font-weight="600" fill="{p["ink2"]}">即插即用的 Agent 技能卡带、确定性科研脚本与兴之所至的奇思造物架</text>
 
-  <!-- Bento 1 (Top-Left): Model Audit Gate -->
-  <g transform="translate(552, 34)">
-    <rect x="0" y="0" width="294" height="167" rx="16" fill="url(#cardBg)" stroke="{t["border"]}" stroke-width="1.2"/>
-    <rect x="14" y="14" width="84" height="21" rx="6" fill="{t["teal_bg"]}" fill-opacity="{pill_fill_op}"/>
-    <text x="22" y="28.5" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["teal_ink"]}">ALP AUDIT</text>
-    <text x="108" y="29" font-family="{FONT_SANS}" font-size="12.5" font-weight="700" fill="{t["ink"]}">静态盘点 ≠ 运行验收</text>
+  <!-- Right Recessed LED Matrix Bay (6x5 Real Z-score Array) -->
+  <rect x="880" y="46" width="294" height="98" rx="10" fill="{p["recess"]}" stroke="{p["border"]}" stroke-width="1.2"/>
+  {"".join(leds)}
+  <text x="1018" y="69" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{p["klein_ink"]}">MATRIX // 6×5 Z</text>
+  <text x="1018" y="85" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" fill="{p["ink2"]}">COUPLING: NONE</text>
+  <text x="1018" y="101" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" fill="{p["mint_ink"]}">BAYS: EXTENSIBLE</text>
+  {"".join(bars)}
 
-    <g transform="translate(14, 44)">
-      <rect x="0" y="0" width="266" height="86" rx="10" fill="{t["subbox"]}" stroke="{t["subbox_stroke"]}" stroke-width="1"/>
-      <rect x="10" y="15" width="68" height="56" rx="8" fill="{t["chip_bg"]}" stroke="{t["chip_stroke"]}" stroke-width="1"/>
-      <text x="21" y="39" font-family="{FONT_MONO}" font-size="16" font-weight="800" fill="{t["teal"]}">.alp</text>
-      <text x="18" y="57" font-family="{FONT_MONO}" font-size="9" fill="{t["muted"]}">XML / Refs</text>
+  <!-- Bottom Technical Spec Strip -->
+  <line x1="1" y1="160" x2="1199" y2="160" stroke="{p["hairline"]}" stroke-width="1"/>
+  <rect x="26" y="176" width="7" height="7" rx="1.5" fill="{p["klein"]}"/>
+  <text x="40" y="183.5" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{p["ink2"]}">SELF-CONTAINED CARTRIDGES</text>
 
-      <path d="M 83 43 H 101 M 97 39 L 102 43 L 97 47" fill="none" stroke="{t["teal"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="256" y="176" width="7" height="7" rx="1.5" fill="{p["mint"]}"/>
+  <text x="270" y="183.5" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{p["ink2"]}">EXPLICIT VERIFICATION GATES</text>
 
-      <rect x="107" y="15" width="72" height="56" rx="8" fill="{t["chip_bg"]}" stroke="{t["teal_stroke"]}" stroke-width="1"/>
-      <text x="116" y="37" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["ink"]}">Static</text>
-      <text x="116" y="56" font-family="{FONT_SANS}" font-size="10" fill="{t["muted"]}">对象清单</text>
+  <rect x="504" y="176" width="7" height="7" rx="1.5" fill="{p["vermilion"]}"/>
+  <text x="518" y="183.5" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{p["ink2"]}">CODEX · CLAUDE CODE · CURSOR · ANTIGRAVITY · CLI</text>
 
-      <text x="186" y="48" font-family="{FONT_MONO}" font-size="16" font-weight="800" fill="{t["amber"]}">≠</text>
-
-      <rect x="203" y="15" width="53" height="56" rx="8" fill="{t["chip_bg"]}" stroke="{t["chip_stroke"]}" stroke-dasharray="3 2" stroke-width="1"/>
-      <text x="214" y="37" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["ink"]}">IDE</text>
-      <text x="210" y="56" font-family="{FONT_SANS}" font-size="10" fill="{t["muted"]}">真机跑通</text>
-    </g>
-    <text x="15" y="151" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">anylogic-native-modeling · 严守静态与仿真边界</text>
-  </g>
-
-  <!-- Bento 2 (Top-Right): Scientific Plotting Matrix -->
-  <g transform="translate(862, 34)">
-    <rect x="0" y="0" width="294" height="167" rx="16" fill="url(#cardBg)" stroke="{t["border"]}" stroke-width="1.2"/>
-    <rect x="14" y="14" width="92" height="21" rx="6" fill="{t["blue_bg"]}" fill-opacity="{pill_fill_op}"/>
-    <text x="22" y="28.5" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["blue_ink"]}">R · GGPLOT2</text>
-    <text x="115" y="29" font-family="{FONT_SANS}" font-size="12.5" font-weight="700" fill="{t["ink"]}">零私库出版级出图</text>
-
-    <g transform="translate(14, 44)">
-      <rect x="0" y="0" width="266" height="86" rx="10" fill="{t["subbox"]}" stroke="{t["subbox_stroke"]}" stroke-width="1"/>
-      {"".join(heat_cells)}
-      <text x="118" y="25" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["ink"]}">6 × 5 Demo TSV</text>
-      <text x="118" y="43" font-family="{FONT_SANS}" font-size="10.5" fill="{t["muted"]}">按列 Z-score 标准化</text>
-      <rect x="118" y="54" width="58" height="20" rx="5" fill="{t["chip_bg"]}" stroke="{t["chip_stroke"]}" stroke-width="1"/>
-      <text x="126" y="67.5" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t["blue"]}">-clean</text>
-      <rect x="182" y="54" width="74" height="20" rx="5" fill="{t["chip_bg"]}" stroke="{t["chip_stroke"]}" stroke-width="1"/>
-      <text x="189" y="67.5" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t["teal"]}">-annotated</text>
-    </g>
-    <text x="15" y="151" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">r-academic-plots · 自带学术主题与多配色画廊</text>
-  </g>
-
-  <!-- Bento 3 (Bottom-Left): Document Text-Layer Probe -->
-  <g transform="translate(552, 217)">
-    <rect x="0" y="0" width="294" height="167" rx="16" fill="url(#cardBg)" stroke="{t["border"]}" stroke-width="1.2"/>
-    <rect x="14" y="14" width="84" height="21" rx="6" fill="{t["violet_bg"]}" fill-opacity="{pill_fill_op}"/>
-    <text x="22" y="28.5" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["violet_ink"]}">PDF PROBE</text>
-    <text x="108" y="29" font-family="{FONT_SANS}" font-size="12.5" font-weight="700" fill="{t["ink"]}">先探文字层，再定路线</text>
-
-    <g transform="translate(14, 44)">
-      <rect x="0" y="0" width="266" height="86" rx="10" fill="{t["subbox"]}" stroke="{t["subbox_stroke"]}" stroke-width="1"/>
-      {"".join(pages_svg)}
-      <path d="M 136 30 H 154 M 150 26 L 155 30 L 150 34" fill="none" stroke="{t["teal"]}" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M 136 58 H 154 M 150 54 L 155 58 L 150 62" fill="none" stroke="{t["violet"]}" stroke-width="1.6" stroke-linecap="round"/>
-      <rect x="160" y="17" width="96" height="24" rx="6" fill="{t["chip_bg"]}" stroke="{t["chip_stroke"]}" stroke-width="1"/>
-      <text x="168" y="32.5" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t["teal"]}">text · 保留页码</text>
-      <rect x="160" y="47" width="96" height="24" rx="6" fill="{t["chip_bg"]}" stroke="{t["violet_stroke"]}" stroke-width="1"/>
-      <text x="168" y="62.5" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t["violet"]}">render · 看原页</text>
-    </g>
-    <text x="15" y="151" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">pdf-to-notes · 区分无文字层与空白，渲染非 OCR</text>
-  </g>
-
-  <!-- Bento 4 (Bottom-Right): Open Expansion Slot [N+1] -->
-  <g transform="translate(862, 217)">
-    <rect x="0" y="0" width="294" height="167" rx="16" fill="url(#cardBg)" stroke="{t["amber_stroke"]}" stroke-opacity="0.85" stroke-width="1.4" stroke-dasharray="7 5"/>
-    <rect x="14" y="14" width="96" height="21" rx="6" fill="{t["amber_bg"]}" fill-opacity="{pill_fill_op}"/>
-    <text x="22" y="28.5" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["amber_ink"]}">SLOT [N + 1]</text>
-    <text x="120" y="29" font-family="{FONT_SANS}" font-size="12.5" font-weight="700" fill="{t["ink"]}">持续生长的开放插槽</text>
-
-    <g transform="translate(14, 44)">
-      <rect x="0" y="0" width="266" height="86" rx="10" fill="{t["subbox"]}" stroke="{t["subbox_stroke"]}" stroke-dasharray="4 3" stroke-width="1"/>
-      <circle cx="42" cy="43" r="22" fill="{t["amber_bg"]}" fill-opacity="0.45" stroke="{t["amber_stroke"]}" stroke-width="1.2" stroke-dasharray="3 2"/>
-      <path d="M 42 34 V 52 M 33 43 H 51" stroke="{t["amber"]}" stroke-width="2.4" stroke-linecap="round"/>
-
-      <rect x="78" y="12" width="176" height="19" rx="5" fill="{t["chip_bg"]}" stroke="{t["chip_stroke"]}" stroke-width="1"/>
-      <text x="87" y="25" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" fill="{t["ink2"]}">+ New Agent Skill / Rule</text>
-
-      <rect x="78" y="34" width="176" height="19" rx="5" fill="{t["chip_bg"]}" stroke="{t["chip_stroke"]}" stroke-width="1"/>
-      <text x="87" y="47" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" fill="{t["ink2"]}">+ Standalone CLI / Script</text>
-
-      <rect x="78" y="56" width="176" height="19" rx="5" fill="{t["chip_bg"]}" stroke="{t["chip_stroke"]}" stroke-width="1"/>
-      <text x="87" y="69" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" fill="{t["ink2"]}">+ Whimsical Prototype</text>
-    </g>
-    <text x="15" y="151" font-family="{FONT_SANS}" font-size="11" fill="{t["muted"]}">即插即用 · 新增独立目录并在货架总表登记一行</text>
-  </g>
+  <text x="1174" y="183.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{p["muted"]}">CLICK ANY CARTRIDGE BELOW ↓</text>
 </svg>
 '''
 
 
-def build_flow_svg(dark: bool) -> str:
-    t = theme_tokens(dark)
-    pill_op = "0.60" if dark else "1.0"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 182" width="1200" height="182" role="img" aria-label="Quodlibet 模块取用、核验门控与货架扩容流程">
-  <defs>
-    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t["bg0"]}"/>
-      <stop offset="100%" stop-color="{t["bg1"]}"/>
-    </linearGradient>
-    <linearGradient id="fcard" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{t["card0"]}" stop-opacity="{t["card_op0"]}"/>
-      <stop offset="100%" stop-color="{t["card1"]}" stop-opacity="{t["card_op1"]}"/>
-    </linearGradient>
-  </defs>
+def build_keycap(label: str, dot_key: str | None, width: int, dark: bool) -> str:
+    p = palette(dark)
+    dot_svg = ""
+    text_x = width // 2
+    anchor = "middle"
+    if dot_key:
+        dot_svg = f'<circle cx="16" cy="16" r="3.8" fill="{p[dot_key]}"/>'
+        text_x = 28
+        anchor = "start"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 32" width="{width}" height="32" role="img" aria-label="{esc(label)}">
+  <rect x="1" y="1" width="{width - 2}" height="30" rx="7" fill="{p["key_bg"]}" stroke="{p["key_border"]}" stroke-width="1.2"/>
+  {dot_svg}
+  <text x="{text_x}" y="20" text-anchor="{anchor}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{p["ink"]}" letter-spacing="0.5">{esc(label)}</text>
+</svg>
+'''
 
-  <rect x="2" y="2" width="1196" height="178" rx="18" fill="url(#fbg)" stroke="{t["border"]}" stroke-width="1.4"/>
 
-  <!-- Step 1 -->
-  <g transform="translate(26, 22)">
-    <rect x="0" y="0" width="352" height="138" rx="14" fill="url(#fcard)" stroke="{t["border"]}" stroke-width="1.2"/>
-    <rect x="16" y="15" width="110" height="22" rx="6" fill="{t["teal_bg"]}" fill-opacity="{pill_op}"/>
-    <text x="25" y="30" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["teal_ink"]}">01 · PICK ONE</text>
-    <text x="138" y="30.5" font-family="{FONT_SANS}" font-size="14" font-weight="800" fill="{t["ink"]}">按手头问题单件取用</text>
-    <text x="16" y="59" font-family="{FONT_SANS}" font-size="12.5" fill="{t["ink2"]}">模块之间零串行耦合，无需为单个脚本配置整仓环境。</text>
-    <text x="16" y="80" font-family="{FONT_SANS}" font-size="12" fill="{t["muted"]}">直接运行对应脚本，或仅复制所需的单个子目录。</text>
-    <rect x="16" y="96" width="320" height="26" rx="7" fill="{t["subbox"]}" stroke="{t["subbox_stroke"]}" stroke-width="1"/>
-    <text x="28" y="113" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t["teal"]}">skills/&lt;name&gt;/   ·   tools/   ·   lab/</text>
-  </g>
+def build_mini_viz(kind: str, z_matrix: list[list[float]], p: dict[str, str], dark: bool) -> str:
+    if kind == "alp":
+        return f'''
+    <g transform="translate(876, 17)">
+      <rect x="0" y="0" width="154" height="82" rx="8" fill="{p["recess"]}" stroke="{p["border"]}" stroke-width="1"/>
+      <rect x="10" y="21" width="44" height="40" rx="5" fill="{p["surface"]}" stroke="{p["klein"]}" stroke-width="1.1"/>
+      <text x="17" y="40" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{p["klein_ink"]}">.alp</text>
+      <text x="17" y="53" font-family="{FONT_MONO}" font-size="8" fill="{p["muted"]}">STATIC</text>
+      <path d="M 59 41 H 75" stroke="{p["klein"]}" stroke-width="1.6"/>
+      <text x="80" y="46" font-family="{FONT_MONO}" font-size="15" font-weight="900" fill="{p["vermilion"]}">≠</text>
+      <rect x="98" y="21" width="46" height="40" rx="5" fill="{p["surface"]}" stroke="{p["border"]}" stroke-dasharray="3 2" stroke-width="1.1"/>
+      <text x="109" y="40" font-family="{FONT_MONO}" font-size="11" font-weight="800" fill="{p["ink"]}">IDE</text>
+      <text x="109" y="53" font-family="{FONT_MONO}" font-size="8" fill="{p["muted"]}">RUN</text>
+    </g>'''
+    if kind == "matrix":
+        cells: list[str] = []
+        for r_i, row in enumerate(z_matrix):
+            for c_i, z_val in enumerate(row):
+                cx = 13 + c_i * 26
+                cy = 10 + r_i * 10.5
+                cells.append(
+                    f'<rect x="{cx:.1f}" y="{cy:.1f}" width="22.5" height="8.2" rx="1.8" fill="{led_color(z_val, dark)}"/>'
+                )
+        return f'''
+    <g transform="translate(876, 17)">
+      <rect x="0" y="0" width="154" height="82" rx="8" fill="{p["recess"]}" stroke="{p["border"]}" stroke-width="1"/>
+      {"".join(cells)}
+    </g>'''
+    # pages
+    pages: list[str] = []
+    for idx in range(3):
+        px = 14 + idx * 45
+        stroke = p["vermilion"] if idx == 2 else p["border"]
+        pages.append(
+            f'<rect x="{px}" y="12" width="36" height="58" rx="4" fill="{p["surface"]}" stroke="{stroke}" stroke-width="1.1"/>'
+            f'<text x="{px + 6}" y="24" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" fill="{p["muted"]}">P{idx + 1}</text>'
+        )
+        if idx < 2:
+            for l_i, lw in enumerate((22, 17, 23, 15)):
+                ly = 33 + l_i * 8
+                pages.append(
+                    f'<line x1="{px + 6}" y1="{ly}" x2="{px + 6 + lw}" y2="{ly}" stroke="{p["ink2"]}" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>'
+                )
+        else:
+            pages.append(
+                f'<rect x="{px + 6}" y="31" width="24" height="9" rx="1.5" fill="{p["klein"]}"/>'
+                f'<rect x="{px + 6}" y="43" width="17" height="9" rx="1.5" fill="{p["mint"]}"/>'
+                f'<rect x="{px + 6}" y="55" width="24" height="9" rx="1.5" fill="{p["vermilion"]}"/>'
+            )
+    return f'''
+    <g transform="translate(876, 17)">
+      <rect x="0" y="0" width="154" height="82" rx="8" fill="{p["recess"]}" stroke="{p["border"]}" stroke-width="1"/>
+      {"".join(pages)}
+    </g>'''
 
-  <!-- Connector 1 -->
-  <path d="M 388 91 H 414 M 409 86 L 415 91 L 409 96" fill="none" stroke="{t["teal"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Step 2 -->
-  <g transform="translate(424, 22)">
-    <rect x="0" y="0" width="352" height="138" rx="14" fill="url(#fcard)" stroke="{t["border"]}" stroke-width="1.2"/>
-    <rect x="16" y="15" width="122" height="22" rx="6" fill="{t["blue_bg"]}" fill-opacity="{pill_op}"/>
-    <text x="25" y="30" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["blue_ink"]}">02 · PROBE GATE</text>
-    <text x="150" y="30.5" font-family="{FONT_SANS}" font-size="14" font-weight="800" fill="{t["ink"]}">探针先行与诚实边界</text>
-    <text x="16" y="59" font-family="{FONT_SANS}" font-size="12.5" fill="{t["ink2"]}">内置公开合成样本，克隆即验；严分静态检查与真机运行。</text>
-    <text x="16" y="80" font-family="{FONT_SANS}" font-size="12" fill="{t["muted"]}">脚本输出可追溯证据（页码、对象清单、净图与带注图）。</text>
-    <rect x="16" y="96" width="320" height="26" rx="7" fill="{t["subbox"]}" stroke="{t["subbox_stroke"]}" stroke-width="1"/>
-    <text x="28" y="113" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t["blue"]}">probe / inspect / smoke_test  →  Verified</text>
-  </g>
+def build_cartridge(item: dict[str, str], z_matrix: list[list[float]], dark: bool) -> str:
+    p = palette(dark)
+    ak = item["accent_key"]
+    accent = p[ak]
+    accent_bg = p[f"{ak}_bg"]
+    accent_ink = p[f"{ak}_ink"]
 
-  <!-- Connector 2 -->
-  <path d="M 786 91 H 812 M 807 86 L 813 91 L 807 96" fill="none" stroke="{t["blue"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    slug = item["slug"]
+    runtime = item["runtime"]
+    pill_x = 108 + round(len(slug) * 11.2) + 16
+    pill_w = round(len(runtime) * 6.9) + 20
 
-  <!-- Step 3 -->
-  <g transform="translate(822, 22)">
-    <rect x="0" y="0" width="352" height="138" rx="14" fill="url(#fcard)" stroke="{t["border"]}" stroke-width="1.2"/>
-    <rect x="16" y="15" width="124" height="22" rx="6" fill="{t["violet_bg"]}" fill-opacity="{pill_op}"/>
-    <text x="25" y="30" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t["violet_ink"]}">03 · PLUG &amp; GROW</text>
-    <text x="152" y="30.5" font-family="{FONT_SANS}" font-size="14" font-weight="800" fill="{t["ink"]}">挂载至 Agent 或上架新作</text>
-    <text x="16" y="59" font-family="{FONT_SANS}" font-size="12.5" fill="{t["ink2"]}">支持放入各宿主技能目录或通过 GitHub CLI 按名安装。</text>
-    <text x="16" y="80" font-family="{FONT_SANS}" font-size="12" fill="{t["muted"]}">新增想法按自包含目录落盘，在首页货架总表补一行即可。</text>
-    <rect x="16" y="96" width="320" height="26" rx="7" fill="{t["subbox"]}" stroke="{t["subbox_stroke"]}" stroke-width="1"/>
-    <text x="28" y="113" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t["violet"]}">gh skill install yang1266566556/quodlibet ...</text>
-  </g>
+    cta_fill = p["klein"] if ak == "klein" else p["key_bg"]
+    cta_stroke = p["klein"] if ak == "klein" else accent
+    cta_ink = "#FFFFFF" if ak == "klein" else accent_ink
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 116" width="1200" height="116" role="img" aria-label="{esc(slug)} — {esc(item['summary'])}">
+  <rect x="1" y="1" width="1198" height="114" rx="11" fill="{p["surface"]}" stroke="{p["border"]}" stroke-width="1.4"/>
+
+  <!-- Left Anodized Spine -->
+  <rect x="1.5" y="14" width="5.5" height="88" rx="2.5" fill="{accent}"/>
+
+  <!-- Slot Index Bay -->
+  <text x="24" y="42" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{p["muted"]}" letter-spacing="1.4">QL-BAY</text>
+  <text x="23" y="77" font-family="{FONT_MONO}" font-size="30" font-weight="900" fill="{accent}">{esc(item["slot"])}</text>
+  <line x1="88" y1="18" x2="88" y2="98" stroke="{p["hairline"]}" stroke-width="1.2"/>
+
+  <!-- Cartridge Title & Runtime Tag -->
+  <text x="108" y="34" font-family="{FONT_MONO}" font-size="18.5" font-weight="800" fill="{p["ink"]}">{esc(slug)}</text>
+  <rect x="{pill_x}" y="17" width="{pill_w}" height="22" rx="4.5" fill="{accent_bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="{pill_x + 10}" y="31.5" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{accent_ink}" letter-spacing="0.4">{esc(runtime)}</text>
+
+  <!-- One-Line Capability & Boundary -->
+  <text x="108" y="61" font-family="{FONT_SANS}" font-size="13.8" font-weight="600" fill="{p["ink2"]}">{esc(item["summary"])}</text>
+
+  <!-- Recessed Command Strip -->
+  <rect x="108" y="74" width="748" height="25" rx="5" fill="{p["recess"]}" stroke="{p["hairline"]}" stroke-width="1"/>
+  <text x="119" y="90.5" font-family="{FONT_MONO}" font-size="11" font-weight="800" fill="{accent}">$</text>
+  <text x="133" y="90.5" font-family="{FONT_MONO}" font-size="11" font-weight="500" fill="{p["muted"]}">{esc(item["command"])}</text>
+
+  <!-- Bespoke Micro-Visualizer -->
+  {build_mini_viz(item["viz"], z_matrix, p, dark)}
+
+  <!-- Tactile Action Button -->
+  <rect x="1048" y="37" width="132" height="42" rx="8" fill="{cta_fill}" stroke="{cta_stroke}" stroke-width="1.3"/>
+  <text x="1114" y="62" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{cta_ink}" letter-spacing="0.5">{esc(item["cta"])}</text>
+</svg>
+'''
+
+
+def build_open_slot(dark: bool) -> str:
+    p = palette(dark)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 62" width="1200" height="62" role="img" aria-label="Open expansion bay for future skills, scripts, and prototypes">
+  <rect x="1.5" y="1.5" width="1197" height="59" rx="10" fill="{p["chassis"]}" stroke="{p["border"]}" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <circle cx="38" cy="31" r="13" fill="{p["klein_bg"]}" stroke="{p["klein"]}" stroke-opacity="0.55" stroke-width="1.1"/>
+  <path d="M 38 25 V 37 M 32 31 H 44" stroke="{p["klein_ink"]}" stroke-width="2" stroke-linecap="round"/>
+  <text x="64" y="35.5" font-family="{FONT_MONO}" font-size="11.5" font-weight="800" fill="{p["ink"]}">QL-[N+1] // OPEN BAY</text>
+  <text x="236" y="35.5" font-family="{FONT_SANS}" font-size="13" font-weight="500" fill="{p["muted"]}">新增 Skill、独立脚本或奇思原型？放入自包含子目录，在 CARTRIDGES 列表加一项即可压印新卡带</text>
+  <text x="1174" y="35.5" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{p["klein_ink"]}">DROP-IN SPEC ↓</text>
 </svg>
 '''
 
 
 def main() -> None:
-    MEDIA.mkdir(parents=True, exist_ok=True)
-    z_matrix = load_standardized_matrix()
-    (MEDIA / "hero-light.svg").write_text(build_hero_svg(z_matrix, dark=False), encoding="utf-8")
-    (MEDIA / "hero-dark.svg").write_text(build_hero_svg(z_matrix, dark=True), encoding="utf-8")
-    (MEDIA / "workshop-flow-light.svg").write_text(build_flow_svg(dark=False), encoding="utf-8")
-    (MEDIA / "workshop-flow-dark.svg").write_text(build_flow_svg(dark=True), encoding="utf-8")
+    CARDS_DIR.mkdir(parents=True, exist_ok=True)
+    PILLS_DIR.mkdir(parents=True, exist_ok=True)
+    z_matrix = load_z_matrix()
+
+    for dark in (False, True):
+        suffix = "dark" if dark else "light"
+        (MEDIA / f"masthead-{suffix}.svg").write_text(
+            build_masthead(z_matrix, dark=dark), encoding="utf-8"
+        )
+        (PILLS_DIR / f"nav-cartridges-{suffix}.svg").write_text(
+            build_keycap("CARTRIDGES ↓", "klein", 148, dark=dark), encoding="utf-8"
+        )
+        (PILLS_DIR / f"nav-gallery-{suffix}.svg").write_text(
+            build_keycap("PROOF GALLERY ↓", "mint", 168, dark=dark), encoding="utf-8"
+        )
+        (PILLS_DIR / f"nav-install-{suffix}.svg").write_text(
+            build_keycap("QUICK INSTALL ↓", "vermilion", 168, dark=dark), encoding="utf-8"
+        )
+        (PILLS_DIR / f"nav-setup-{suffix}.svg").write_text(
+            build_keycap("SETUP DOCS ↗", None, 134, dark=dark), encoding="utf-8"
+        )
+        for item in CARTRIDGES:
+            slug = item["slug"]
+            (CARDS_DIR / f"{slug}-{suffix}.svg").write_text(
+                build_cartridge(item, z_matrix, dark=dark), encoding="utf-8"
+            )
+        (CARDS_DIR / f"slot-next-{suffix}.svg").write_text(
+            build_open_slot(dark=dark), encoding="utf-8"
+        )
 
 
 if __name__ == "__main__":
