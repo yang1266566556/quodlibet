@@ -7,15 +7,21 @@
 </picture>
 
 <p>
+  <a href="#live-stage"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/pills/nav-live-dark.svg" /><img src="docs/media/pills/nav-live-light.svg" height="32" alt="Live Stage" /></picture></a>&nbsp;
   <a href="#cartridges"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/pills/nav-cartridges-dark.svg" /><img src="docs/media/pills/nav-cartridges-light.svg" height="32" alt="Cartridges" /></picture></a>&nbsp;
-  <a href="#proof-gallery"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/pills/nav-gallery-dark.svg" /><img src="docs/media/pills/nav-gallery-light.svg" height="32" alt="Proof Gallery" /></picture></a>&nbsp;
   <a href="#quick-install"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/pills/nav-install-dark.svg" /><img src="docs/media/pills/nav-install-light.svg" height="32" alt="Quick Install" /></picture></a>&nbsp;
   <a href="docs/skill-setup.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/pills/nav-setup-dark.svg" /><img src="docs/media/pills/nav-setup-light.svg" height="32" alt="Setup Docs" /></picture></a>
 </p>
 
 </div>
 
-**Quodlibet**（拉丁语 *quod + libet*，「兴之所至的一切」）收纳平时随手打磨出来的 **Agent Skills**、**确定性校验脚本**与**奇思小原型**。每件卡带在独立子目录内**自包含**，只解决一件输入与边界都足够清楚的事——点击下方任一卡带即可直达模块，不必搭整条流水线。
+<img src="docs/media/atelier-illustration.png" align="right" width="256" alt="Quodlibet modular workbench illustration" />
+
+**Quodlibet**（拉丁语 *quod + libet*，「兴之所至的一切」）是一间持续生长的个人工具与脑洞工坊，用来收纳平时随手打磨出来的 **Agent Skills**、**确定性科研脚本**与**奇思小原型**。
+
+- **单件自包含**：每张卡带在独立子目录内**自包含**，按手头问题单取一件即可，互不捆绑成笨重流水线。
+- **探针与边界先行**：先跑只读探针再动手，明确区分「脚本静态证据」与「真机 / 原页事实」。
+- **自由插拔扩容**：随时有新点子都能压印成一张新卡带直接入架。
 
 <details>
 <summary><b>🤖 What is this, a README for agents?</b> &nbsp;<sub>Claude Code · Codex · Cursor · Antigravity — expand routing manifest</sub></summary>
@@ -34,6 +40,18 @@ If your human pointed you at this repository, **do not load every folder into co
 To mount a skill permanently in a workspace, copy the entire `skills/<name>/` folder (never `SKILL.md` alone) into `.agents/skills/`, `.cursor/skills/`, or `.claude/skills/`. Full host matrix: [`docs/skill-setup.md`](docs/skill-setup.md).
 
 </details>
+
+<br clear="right" />
+
+## Live Stage
+
+<p align="center">
+  <img src="docs/media/quodlibet-live.gif" width="100%" alt="Quodlibet Live Cartridge Stage — animated walkthrough of PDF page probing, R scientific plotting, and AnyLogic static auditing" />
+</p>
+
+<p align="center">
+  <sub>实况舞台轮播三张卡带的工作流与边界门控 · 内置可复现测试件：<a href="docs/media/field-notes.pdf"><code>field-notes.pdf</code></a>（2 页可选文字 + 1 页纯几何图形，由 <a href="docs/visual-sources/make_field_notes.py"><code>make_field_notes.py</code></a> 生成）、<a href="skills/r-academic-plots/examples/heatmap_demo.tsv"><code>heatmap_demo.tsv</code></a>（附 <a href="docs/media/heatmap-gallery.png">四配色原始输出对照</a>）与公开可编辑路网 <a href="https://github.com/yang1266566556/complex-system-modeling/tree/main/anylogic"><code>complex-system-modeling/anylogic</code></a>。</sub>
+</p>
 
 ## Cartridges
 
@@ -77,17 +95,6 @@ To mount a skill permanently in a workspace, copy the entire `skills/<name>/` fo
   </a>
 </p>
 
-## Proof Gallery
-
-<p align="center">
-  <a href="docs/media/heatmap-cassatt.png"><img src="docs/media/heatmap-cassatt.png" width="49%" alt="Cassatt Z-score heatmap from bundled 6x5 synthetic TSV" /></a>
-  <a href="docs/media/heatmap-gallery.png"><img src="docs/media/heatmap-gallery.png" width="49%" alt="Four-palette raw output comparison on the same synthetic TSV" /></a>
-</p>
-
-<p align="center">
-  <sub>左：内置 <a href="skills/r-academic-plots/examples/heatmap_demo.tsv"><code>heatmap_demo.tsv</code></a>（6 样本 × 5 特征合成表）按列 Z-score 绘制的 Cassatt 原图 · 右：<a href="skills/r-academic-plots/scripts/render_heatmap_gallery.R"><code>render_heatmap_gallery.R</code></a> 同源四配色直出拼版。<br />PDF 文字层分流示例见内置三页合成文档 <a href="docs/media/field-notes.pdf"><code>field-notes.pdf</code></a>（2 页可选文字 + 1 页纯几何色块，由 <a href="docs/visual-sources/make_field_notes.py"><code>make_field_notes.py</code></a> 生成）；可编辑公开 <code>.alp</code> 案例另见 <a href="https://github.com/yang1266566556/complex-system-modeling/tree/main/anylogic"><code>complex-system-modeling/anylogic</code></a>。</sub>
-</p>
-
 ## Quick Install
 
 **1. 免 Agent 本地直跑验证**（在仓库根目录按需挑一条执行）：
@@ -97,7 +104,7 @@ To mount a skill permanently in a workspace, copy the entire `skills/<name>/` fo
 python skills/pdf-to-notes/scripts/pdf_tools.py probe docs/media/field-notes.pdf
 python skills/pdf-to-notes/scripts/pdf_tools.py text docs/media/field-notes.pdf output/text
 
-# 复现四配色学术热图（需本机 R + ggplot2 / readr / tidyr / dplyr；装有 patchwork 时额外生成四联拼版）
+# 复现学术配色画廊（需本机 R + ggplot2 / readr / tidyr / dplyr；装有 patchwork 时额外生成四联拼版）
 Rscript --vanilla skills/r-academic-plots/scripts/render_heatmap_gallery.R --output=output/heatmaps
 
 # 静态盘点本地 AnyLogic .alp 工程对象清单（仅限 .alp 静态审计，不针对 .alpx）
@@ -123,5 +130,5 @@ gh skill install yang1266566556/quodlibet anylogic-native-modeling --agent claud
 往架子上塞新造物只需三步，无需改动顶部报头或整体版式：
 
 1. **自包含落盘**：Agent 技能放入 `skills/<slug>/`（含 `SKILL.md`），独立脚本或野生实验原型可放入 `tools/<slug>/` 或 `lab/<slug>/`，不硬编码本机私人路径。
-2. **压印新卡带**：在 [`docs/visual-sources/build_quodlibet_media.py`](docs/visual-sources/build_quodlibet_media.py) 的 `CARTRIDGES` 列表中追加一项，运行 `python docs/visual-sources/build_quodlibet_media.py` 自动生成明暗双色 SVG 卡带。
-3. **挂上超链接**：在上方 [Cartridges](#cartridges) 区复制一段 `<a href="..."><picture>...</picture></a>` 指向新入口即可（记得在 Agent 暗门里顺手补一行路由提示）。
+2. **压印新卡带**：在 [`docs/visual-sources/build_quodlibet_media.py`](docs/visual-sources/build_quodlibet_media.py) 的 `CARTRIDGES` 列表中追加一项，运行 `python docs/visual-sources/build_quodlibet_media.py` 自动生成带微动效的明暗双色 SVG 卡带。
+3. **挂上超链接**：在上方 [Cartridges](#cartridges) 区复制一段 `<a href="..."><picture>...</picture></a>` 指向新入口即可（实况动图亦可由 [`build_live_gif.ps1`](docs/visual-sources/build_live_gif.ps1) 一键重制）。

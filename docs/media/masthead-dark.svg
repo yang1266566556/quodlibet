@@ -1,25 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 204" width="1200" height="204" role="img" aria-label="QUODLIBET — Agent skills, research scripts, and experimental contraptions">
+  <style>
+    @keyframes waveFlow {
+      0% { stroke-dashoffset: 96; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes ledBreathe {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.38; }
+    }
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.22); opacity: 0.45; }
+    }
+    .flow-a { stroke-dasharray: 16 80; animation: waveFlow 3.0s linear infinite; }
+    .flow-b { stroke-dasharray: 16 80; animation: waveFlow 3.6s linear infinite reverse; }
+    .flow-c { stroke-dasharray: 12 84; animation: waveFlow 2.6s linear infinite; }
+    .led { animation: ledBreathe 3.2s ease-in-out infinite; }
+    .eq { animation: ledBreathe 2.2s ease-in-out infinite; }
+    .node-center { transform-origin: 42px 42px; animation: ringPulse 2.8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-a, .flow-b, .flow-c, .led, .eq, .node-center { animation: none !important; }
+    }
+  </style>
+
   <rect x="1" y="1" width="1198" height="202" rx="12" fill="#09090D" stroke="#242636" stroke-width="1.5"/>
 
   <!-- Top Machined Registration Rail -->
   <line x1="1" y1="31" x2="1199" y2="31" stroke="#1B1D2B" stroke-width="1"/>
   <circle cx="24" cy="16" r="3.2" fill="#4758FF"/>
-  <circle cx="36" cy="16" r="3.2" fill="#2EE6B8"/>
+  <circle cx="36" cy="16" r="3.2" fill="#2EE6B8" class="led"/>
   <circle cx="48" cy="16" r="3.2" fill="#FF5A26"/>
   <text x="66" y="20" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" fill="#686D85" letter-spacing="1.2">QUODLIBET // MODULAR INSTRUMENT RACK</text>
   <text x="1174" y="20" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="600" fill="#686D85" letter-spacing="1">LATIN: QUOD + LIBET  [OPEN EDITION]</text>
 
-  <!-- Left Polyphonic Counterpoint Emblem (3 Crossing Voices) -->
+  <!-- Left Polyphonic Counterpoint Emblem (3 Crossing Animated Voices) -->
   <g transform="translate(26, 48)">
     <rect x="0" y="0" width="84" height="84" rx="14" fill="#0E0F16" stroke="#242636" stroke-width="1.3"/>
-    <path d="M 15 23 C 38 23, 44 61, 69 61" fill="none" stroke="#4758FF" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M 15 61 C 38 61, 44 23, 69 23" fill="none" stroke="#FF5A26" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M 15 42 H 69" fill="none" stroke="#2EE6B8" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 15 23 C 38 23, 44 61, 69 61" fill="none" stroke="#4758FF" stroke-opacity="0.35" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M 15 61 C 38 61, 44 23, 69 23" fill="none" stroke="#FF5A26" stroke-opacity="0.35" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M 15 42 H 69" fill="none" stroke="#2EE6B8" stroke-opacity="0.35" stroke-width="2.6" stroke-linecap="round"/>
+
+    <path d="M 15 23 C 38 23, 44 61, 69 61" fill="none" stroke="#4758FF" stroke-width="3.4" stroke-linecap="round" class="flow-a"/>
+    <path d="M 15 61 C 38 61, 44 23, 69 23" fill="none" stroke="#FF5A26" stroke-width="3.4" stroke-linecap="round" class="flow-b"/>
+    <path d="M 15 42 H 69" fill="none" stroke="#2EE6B8" stroke-width="2.8" stroke-linecap="round" class="flow-c"/>
+
     <circle cx="15" cy="23" r="3.2" fill="#4758FF"/>
     <circle cx="69" cy="61" r="3.2" fill="#4758FF"/>
     <circle cx="15" cy="61" r="3.2" fill="#FF5A26"/>
     <circle cx="69" cy="23" r="3.2" fill="#FF5A26"/>
-    <circle cx="42" cy="42" r="4" fill="#09090D" stroke="#2EE6B8" stroke-width="2.4"/>
+    <circle cx="42" cy="42" r="4.2" fill="#09090D" stroke="#2EE6B8" stroke-width="2.4" class="node-center"/>
   </g>
 
   <!-- Wordmark + Phonetic Gloss -->
@@ -29,13 +58,13 @@
 
   <text x="132" y="127" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#B4B8CC">即插即用的 Agent 技能卡带、确定性科研脚本与兴之所至的奇思造物架</text>
 
-  <!-- Right Recessed LED Matrix Bay (6x5 Real Z-score Array) -->
+  <!-- Right Recessed LED Matrix Bay (6x5 Real Z-score Array with Breathing LEDs) -->
   <rect x="880" y="46" width="294" height="98" rx="10" fill="#06060A" stroke="#242636" stroke-width="1.2"/>
-  <rect x="898" y="63" width="13" height="8.5" rx="2" fill="#CE4F2B"/><rect x="918" y="63" width="13" height="8.5" rx="2" fill="#333C8F"/><rect x="938" y="63" width="13" height="8.5" rx="2" fill="#944232"/><rect x="958" y="63" width="13" height="8.5" rx="2" fill="#2CC2A1"/><rect x="978" y="63" width="13" height="8.5" rx="2" fill="#C14C2D"/><rect x="898" y="76" width="13" height="8.5" rx="2" fill="#242C41"/><rect x="918" y="76" width="13" height="8.5" rx="2" fill="#402E3B"/><rect x="938" y="76" width="13" height="8.5" rx="2" fill="#343E95"/><rect x="958" y="76" width="13" height="8.5" rx="2" fill="#B0482F"/><rect x="978" y="76" width="13" height="8.5" rx="2" fill="#253244"/><rect x="898" y="89" width="13" height="8.5" rx="2" fill="#2EDDB2"/><rect x="918" y="89" width="13" height="8.5" rx="2" fill="#E75429"/><rect x="938" y="89" width="13" height="8.5" rx="2" fill="#5A3438"/><rect x="958" y="89" width="13" height="8.5" rx="2" fill="#282E57"/><rect x="978" y="89" width="13" height="8.5" rx="2" fill="#2DD5AD"/><rect x="898" y="102" width="13" height="8.5" rx="2" fill="#934132"/><rect x="918" y="102" width="13" height="8.5" rx="2" fill="#2DCAA6"/><rect x="938" y="102" width="13" height="8.5" rx="2" fill="#CD4F2B"/><rect x="958" y="102" width="13" height="8.5" rx="2" fill="#783B35"/><rect x="978" y="102" width="13" height="8.5" rx="2" fill="#3641A4"/><rect x="898" y="115" width="13" height="8.5" rx="2" fill="#333C8F"/><rect x="918" y="115" width="13" height="8.5" rx="2" fill="#873F33"/><rect x="938" y="115" width="13" height="8.5" rx="2" fill="#2B3163"/><rect x="958" y="115" width="13" height="8.5" rx="2" fill="#3A47BA"/><rect x="978" y="115" width="13" height="8.5" rx="2" fill="#974231"/><rect x="898" y="128" width="13" height="8.5" rx="2" fill="#3C2E3B"/><rect x="918" y="128" width="13" height="8.5" rx="2" fill="#2B3265"/><rect x="938" y="128" width="13" height="8.5" rx="2" fill="#2DD1AB"/><rect x="958" y="128" width="13" height="8.5" rx="2" fill="#9E4431"/><rect x="978" y="128" width="13" height="8.5" rx="2" fill="#583438"/>
-  <text x="1018" y="69" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="700" fill="#8E9BFF">MATRIX // 6×5 Z</text>
+  <rect x="898" y="63" width="13" height="8.5" rx="2" fill="#CE4F2B" class="led" style="animation-delay:0.00s"/><rect x="918" y="63" width="13" height="8.5" rx="2" fill="#333C8F" class="led" style="animation-delay:0.32s"/><rect x="938" y="63" width="13" height="8.5" rx="2" fill="#944232" class="led" style="animation-delay:0.64s"/><rect x="958" y="63" width="13" height="8.5" rx="2" fill="#2CC2A1" class="led" style="animation-delay:0.96s"/><rect x="978" y="63" width="13" height="8.5" rx="2" fill="#C14C2D" class="led" style="animation-delay:1.28s"/><rect x="898" y="76" width="13" height="8.5" rx="2" fill="#252942"/><rect x="918" y="76" width="13" height="8.5" rx="2" fill="#402E3B"/><rect x="938" y="76" width="13" height="8.5" rx="2" fill="#343E95" class="led" style="animation-delay:0.82s"/><rect x="958" y="76" width="13" height="8.5" rx="2" fill="#B0482F" class="led" style="animation-delay:1.14s"/><rect x="978" y="76" width="13" height="8.5" rx="2" fill="#262A47"/><rect x="898" y="89" width="13" height="8.5" rx="2" fill="#2EDDB2" class="led" style="animation-delay:0.36s"/><rect x="918" y="89" width="13" height="8.5" rx="2" fill="#E75429" class="led" style="animation-delay:0.68s"/><rect x="938" y="89" width="13" height="8.5" rx="2" fill="#5A3438"/><rect x="958" y="89" width="13" height="8.5" rx="2" fill="#282E57"/><rect x="978" y="89" width="13" height="8.5" rx="2" fill="#2DD5AD" class="led" style="animation-delay:1.64s"/><rect x="898" y="102" width="13" height="8.5" rx="2" fill="#934132" class="led" style="animation-delay:0.54s"/><rect x="918" y="102" width="13" height="8.5" rx="2" fill="#2DCAA6" class="led" style="animation-delay:0.86s"/><rect x="938" y="102" width="13" height="8.5" rx="2" fill="#CD4F2B" class="led" style="animation-delay:1.18s"/><rect x="958" y="102" width="13" height="8.5" rx="2" fill="#783B35" class="led" style="animation-delay:1.50s"/><rect x="978" y="102" width="13" height="8.5" rx="2" fill="#3641A4" class="led" style="animation-delay:1.82s"/><rect x="898" y="115" width="13" height="8.5" rx="2" fill="#333C8F" class="led" style="animation-delay:0.72s"/><rect x="918" y="115" width="13" height="8.5" rx="2" fill="#873F33" class="led" style="animation-delay:1.04s"/><rect x="938" y="115" width="13" height="8.5" rx="2" fill="#2B3163"/><rect x="958" y="115" width="13" height="8.5" rx="2" fill="#3A47BA" class="led" style="animation-delay:1.68s"/><rect x="978" y="115" width="13" height="8.5" rx="2" fill="#974231" class="led" style="animation-delay:2.00s"/><rect x="898" y="128" width="13" height="8.5" rx="2" fill="#3C2E3B"/><rect x="918" y="128" width="13" height="8.5" rx="2" fill="#2B3265"/><rect x="938" y="128" width="13" height="8.5" rx="2" fill="#2DD1AB" class="led" style="animation-delay:1.54s"/><rect x="958" y="128" width="13" height="8.5" rx="2" fill="#9E4431" class="led" style="animation-delay:1.86s"/><rect x="978" y="128" width="13" height="8.5" rx="2" fill="#583438"/>
+  <text x="1018" y="69" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="700" fill="#8E9BFF">SIGNAL // LIVE</text>
   <text x="1018" y="85" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="600" fill="#B4B8CC">COUPLING: NONE</text>
   <text x="1018" y="101" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.5" font-weight="600" fill="#6BF5D1">BAYS: EXTENSIBLE</text>
-  <line x1="1018" y1="122" x2="1018" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1026" y1="116" x2="1026" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1034" y1="125" x2="1034" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1042" y1="116" x2="1042" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1050" y1="120" x2="1050" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1058" y1="116" x2="1058" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1066" y1="126" x2="1066" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1074" y1="118" x2="1074" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1082" y1="116" x2="1082" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1090" y1="123" x2="1090" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1098" y1="116" x2="1098" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1106" y1="121" x2="1106" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/><line x1="1114" y1="116" x2="1114" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2"/>
+  <line x1="1018" y1="122" x2="1018" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:0.00s"/><line x1="1026" y1="116" x2="1026" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:0.21s"/><line x1="1034" y1="125" x2="1034" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:0.42s"/><line x1="1042" y1="116" x2="1042" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:0.63s"/><line x1="1050" y1="120" x2="1050" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:0.84s"/><line x1="1058" y1="116" x2="1058" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:1.05s"/><line x1="1066" y1="126" x2="1066" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:1.26s"/><line x1="1074" y1="118" x2="1074" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:1.47s"/><line x1="1082" y1="116" x2="1082" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:1.68s"/><line x1="1090" y1="123" x2="1090" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:1.89s"/><line x1="1098" y1="116" x2="1098" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:2.10s"/><line x1="1106" y1="121" x2="1106" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:2.31s"/><line x1="1114" y1="116" x2="1114" y2="132" stroke="#686D85" stroke-opacity="0.55" stroke-width="2" class="eq" style="animation-delay:0.12s"/>
 
   <!-- Bottom Technical Spec Strip -->
   <line x1="1" y1="160" x2="1199" y2="160" stroke="#1B1D2B" stroke-width="1"/>
