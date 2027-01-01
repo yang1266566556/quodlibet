@@ -328,11 +328,11 @@ def test_package_contract() -> None:
             fail(f"pitfalls.md is missing {word}")
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     for snippet in (
-        "gh skill install yang1266566556/prototypes pdf-to-notes",
+        "gh skill install yang1266566556/quodlibet pdf-to-notes",
         "--agent cursor --scope user",
         "--agent claude-code --scope user",
         "--agent codex --scope user",
-        "gh skill install yang1266566556/prototypes r-academic-plots",
+        "gh skill install yang1266566556/quodlibet r-academic-plots",
         "自包含",
     ):
         if snippet not in readme:

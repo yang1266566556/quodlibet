@@ -5,7 +5,7 @@
 ## 安装 anylogic-native-modeling
 
 ```bash
-gh skill install yang1266566556/prototypes anylogic-native-modeling
+gh skill install yang1266566556/quodlibet anylogic-native-modeling
 ```
 
 也可以复制 [完整技能目录](../skills/anylogic-native-modeling/)。先读 [SKILL.md](../skills/anylogic-native-modeling/SKILL.md)，再按同版本 AnyLogic 的验收步骤运行；只有静态检查不能证明模型可运行。项目模型不随技能分发。
@@ -15,15 +15,15 @@ gh skill install yang1266566556/prototypes anylogic-native-modeling
 可安装技能在 `skills/r-academic-plots/`。`SKILL.md` 里的 `name` 与目录名都是 `r-academic-plots`。GitHub CLI 会从 `skills/*/SKILL.md` 发现它：
 
 ```bash
-gh skill install yang1266566556/prototypes r-academic-plots
+gh skill install yang1266566556/quodlibet r-academic-plots
 ```
 
 安装到当前用户，并指定代理时加上 `--agent` 和 `--scope user`，例如：
 
 ```bash
-gh skill install yang1266566556/prototypes r-academic-plots --agent cursor --scope user
-gh skill install yang1266566556/prototypes r-academic-plots --agent claude-code --scope user
-gh skill install yang1266566556/prototypes r-academic-plots --agent codex --scope user
+gh skill install yang1266566556/quodlibet r-academic-plots --agent cursor --scope user
+gh skill install yang1266566556/quodlibet r-academic-plots --agent claude-code --scope user
+gh skill install yang1266566556/quodlibet r-academic-plots --agent codex --scope user
 ```
 
 Cursor、Claude Code 和 Codex 不会从仓库根目录的任意文件夹自动加载技能。项目级技能应放在各代理识别的目录，例如：
@@ -55,15 +55,15 @@ Cursor、Claude Code 和 Codex 不会从仓库根目录的任意文件夹自动�
 可安装技能在 `skills/pdf-to-notes/`。`SKILL.md` 里的 `name` 与目录名都是 `pdf-to-notes`。GitHub CLI 会从 `skills/*/SKILL.md` 发现它：
 
 ```bash
-gh skill install yang1266566556/prototypes pdf-to-notes
+gh skill install yang1266566556/quodlibet pdf-to-notes
 ```
 
 安装到当前用户，并指定代理时加上 `--agent` 和 `--scope user`，例如：
 
 ```bash
-gh skill install yang1266566556/prototypes pdf-to-notes --agent cursor --scope user
-gh skill install yang1266566556/prototypes pdf-to-notes --agent claude-code --scope user
-gh skill install yang1266566556/prototypes pdf-to-notes --agent codex --scope user
+gh skill install yang1266566556/quodlibet pdf-to-notes --agent cursor --scope user
+gh skill install yang1266566556/quodlibet pdf-to-notes --agent claude-code --scope user
+gh skill install yang1266566556/quodlibet pdf-to-notes --agent codex --scope user
 ```
 
 这个包是自包含的。另一台电脑上的 Cursor、Claude Code、Codex、WorkBuddy，或其他能跑 shell 的 agent，可以用上面的命令安装，也可以直接复制 `skills/pdf-to-notes/`。复制过去之后仍然按 `SKILL.md` 里的命令调用脚本，不依赖这一台机器上的路径。仓库里只保留这一份，不要再复制到 `.agents/skills`、`.cursor/skills`、`.claude/skills` 或 `.codex/skills`。

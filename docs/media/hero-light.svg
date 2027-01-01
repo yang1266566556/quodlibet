@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 416" width="1200" height="416" role="img" aria-label="Quodlibet：个人 Agent 技能、科研工具与奇思造物工坊">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAFBFD"/>
+      <stop offset="55%" stop-color="#F3F6FB"/>
+      <stop offset="100%" stop-color="#EEF4FF"/>
+    </linearGradient>
+    <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="55%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.97"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.97"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#CBD5E1" stroke-width="0.65" stroke-opacity="0.52"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Blueprint Canvas -->
+  <rect x="2" y="2" width="1196" height="412" rx="22" fill="url(#bg)" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1196" height="412" rx="22" fill="url(#grid)"/>
+
+  <!-- Ambient Glows -->
+  <circle cx="150" cy="76" r="170" fill="#0D9488" fill-opacity="0.06"/>
+  <circle cx="1030" cy="340" r="195" fill="#6366F1" fill-opacity="0.06"/>
+
+  <!-- Left Column: Brand Wordmark, Etymology & Shelf Taxonomy -->
+  <rect x="46" y="34" width="346" height="28" rx="14" fill="#CCFBF1" fill-opacity="1.0" stroke="#5EEAD4" stroke-opacity="0.65" stroke-width="1"/>
+  <circle cx="63" cy="48" r="4.5" fill="#0F766E"/>
+  <text x="77" y="52.5" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="11" font-weight="700" fill="#0F766E" letter-spacing="0.7">OPEN ATELIER  ·  SKILLS &amp; CONTRAPTIONS</text>
+
+  <text x="44" y="116" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" fill="#0F172A" letter-spacing="-1.4">Quodlibet</text>
+  <text x="47" y="145" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="13" font-weight="600" fill="url(#brandGrad)">quod·li·bet  /ˈkwɒdlɪbɛt/  ·  Latin: “whatever pleases”</text>
+
+  <text x="46" y="182" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="800" fill="#0F172A">个人 Agent 技能、科研工具与奇思造物工坊</text>
+  <text x="46" y="212" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="13.5" fill="#334155">收纳<tspan font-weight="700" fill="#0F172A">自包含的 Agent Skills</tspan>、<tspan font-weight="700" fill="#0F172A">确定性校验脚本</tspan>与<tspan font-weight="700" fill="#0F172A">兴之所至的实验原型</tspan>。</text>
+  <text x="46" y="236" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="13.5" fill="#64748B">每件造物独立成篇、明示能力边界 —— 按需单取，随手入架，自由生长。</text>
+
+  <!-- 3 Extensible Shelf Archetypes (No hardcoded item count) -->
+  <g transform="translate(46, 260)">
+    <rect x="0" y="0" width="152" height="74" rx="13" fill="url(#cardBg)" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="14" y="23" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="10.5" font-weight="700" fill="#0F766E">SHELF · SKILLS</text>
+    <text x="14" y="45" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Agent 技能卡带</text>
+    <text x="14" y="63" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#64748B">SKILL.md + 可复核脚本</text>
+
+    <rect x="164" y="0" width="152" height="74" rx="13" fill="url(#cardBg)" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="178" y="23" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">SHELF · TOOLS</text>
+    <text x="178" y="45" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">科研与工程小工具</text>
+    <text x="178" y="63" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#64748B">探针 · 绘图 · 静态审计</text>
+
+    <rect x="328" y="0" width="152" height="74" rx="13" fill="url(#cardBg)" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="342" y="23" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="10.5" font-weight="700" fill="#6D28D9">SHELF · CURIOSA</text>
+    <text x="342" y="45" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">野生脑洞与原型</text>
+    <text x="342" y="63" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#64748B">即兴实验 · 开放插槽</text>
+  </g>
+
+  <!-- Host Strip -->
+  <g transform="translate(46, 349)">
+    <rect x="0" y="0" width="480" height="35" rx="10" fill="#E2E8F0" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="15" y="22" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="11.5" font-weight="600" fill="#334155">Hosts:  Codex  ·  Claude Code  ·  Cursor  ·  Antigravity  ·  CLI</text>
+  </g>
+
+  <!-- ================= RIGHT 2x2 MODULAR BENTO RACK ================= -->
+
+  <!-- Bento 1 (Top-Left): Model Audit Gate -->
+  <g transform="translate(552, 34)">
+    <rect x="0" y="0" width="294" height="167" rx="16" fill="url(#cardBg)" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="14" y="14" width="84" height="21" rx="6" fill="#CCFBF1" fill-opacity="1.0"/>
+    <text x="22" y="28.5" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="10" font-weight="700" fill="#0F766E">ALP AUDIT</text>
+    <text x="108" y="29" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">静态盘点 ≠ 运行验收</text>
+
+    <g transform="translate(14, 44)">
+      <rect x="0" y="0" width="266" height="86" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="10" y="15" width="68" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="21" y="39" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="16" font-weight="800" fill="#0F766E">.alp</text>
+      <text x="18" y="57" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="9" fill="#64748B">XML / Refs</text>
+
+      <path d="M 83 43 H 101 M 97 39 L 102 43 L 97 47" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="107" y="15" width="72" height="56" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+      <text x="116" y="37" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="11" font-weight="700" fill="#0F172A">Static</text>
+      <text x="116" y="56" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="10" fill="#64748B">对象清单</text>
+
+      <text x="186" y="48" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="16" font-weight="800" fill="#B45309">≠</text>
+
+      <rect x="203" y="15" width="53" height="56" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="3 2" stroke-width="1"/>
+      <text x="214" y="37" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="11" font-weight="700" fill="#0F172A">IDE</text>
+      <text x="210" y="56" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="10" fill="#64748B">真机跑通</text>
+    </g>
+    <text x="15" y="151" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#64748B">anylogic-native-modeling · 严守静态与仿真边界</text>
+  </g>
+
+  <!-- Bento 2 (Top-Right): Scientific Plotting Matrix -->
+  <g transform="translate(862, 34)">
+    <rect x="0" y="0" width="294" height="167" rx="16" fill="url(#cardBg)" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="14" y="14" width="92" height="21" rx="6" fill="#DBEAFE" fill-opacity="1.0"/>
+    <text x="22" y="28.5" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="10" font-weight="700" fill="#1D4ED8">R · GGPLOT2</text>
+    <text x="115" y="29" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">零私库出版级出图</text>
+
+    <g transform="translate(14, 44)">
+      <rect x="0" y="0" width="266" height="86" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="12.0" y="9.0" width="17.0" height="10.2" rx="2" fill="#D29392"/><rect x="30.8" y="9.0" width="17.0" height="10.2" rx="2" fill="#A1B0D3"/><rect x="49.6" y="9.0" width="17.0" height="10.2" rx="2" fill="#D9B0B3"/><rect x="68.4" y="9.0" width="17.0" height="10.2" rx="2" fill="#617AB6"/><rect x="87.2" y="9.0" width="17.0" height="10.2" rx="2" fill="#D49999"/><rect x="12.0" y="21.0" width="17.0" height="10.2" rx="2" fill="#E1E5F0"/><rect x="30.8" y="21.0" width="17.0" height="10.2" rx="2" fill="#E2DAE2"/><rect x="49.6" y="21.0" width="17.0" height="10.2" rx="2" fill="#9CABD1"/><rect x="68.4" y="21.0" width="17.0" height="10.2" rx="2" fill="#D6A2A3"/><rect x="87.2" y="21.0" width="17.0" height="10.2" rx="2" fill="#DDE2EE"/><rect x="12.0" y="33.0" width="17.0" height="10.2" rx="2" fill="#4B68AC"/><rect x="30.8" y="33.0" width="17.0" height="10.2" rx="2" fill="#D08684"/><rect x="49.6" y="33.0" width="17.0" height="10.2" rx="2" fill="#DFCDD3"/><rect x="68.4" y="33.0" width="17.0" height="10.2" rx="2" fill="#D0D7E9"/><rect x="87.2" y="33.0" width="17.0" height="10.2" rx="2" fill="#526DAF"/><rect x="12.0" y="45.0" width="17.0" height="10.2" rx="2" fill="#D9B0B3"/><rect x="30.8" y="45.0" width="17.0" height="10.2" rx="2" fill="#5B75B3"/><rect x="49.6" y="45.0" width="17.0" height="10.2" rx="2" fill="#D29392"/><rect x="68.4" y="45.0" width="17.0" height="10.2" rx="2" fill="#DCBEC2"/><rect x="87.2" y="45.0" width="17.0" height="10.2" rx="2" fill="#90A1CB"/><rect x="12.0" y="57.0" width="17.0" height="10.2" rx="2" fill="#A1AFD3"/><rect x="30.8" y="57.0" width="17.0" height="10.2" rx="2" fill="#DAB6BA"/><rect x="49.6" y="57.0" width="17.0" height="10.2" rx="2" fill="#C6CEE4"/><rect x="68.4" y="57.0" width="17.0" height="10.2" rx="2" fill="#7D91C3"/><rect x="87.2" y="57.0" width="17.0" height="10.2" rx="2" fill="#D8AEB1"/><rect x="12.0" y="69.0" width="17.0" height="10.2" rx="2" fill="#E2DCE4"/><rect x="30.8" y="69.0" width="17.0" height="10.2" rx="2" fill="#C5CDE3"/><rect x="49.6" y="69.0" width="17.0" height="10.2" rx="2" fill="#5570B0"/><rect x="68.4" y="69.0" width="17.0" height="10.2" rx="2" fill="#D8ABAD"/><rect x="87.2" y="69.0" width="17.0" height="10.2" rx="2" fill="#DFCED4"/>
+      <text x="118" y="25" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="11" font-weight="700" fill="#0F172A">6 × 5 Demo TSV</text>
+      <text x="118" y="43" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="10.5" fill="#64748B">按列 Z-score 标准化</text>
+      <rect x="118" y="54" width="58" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="126" y="67.5" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="9.5" font-weight="700" fill="#1D4ED8">-clean</text>
+      <rect x="182" y="54" width="74" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="189" y="67.5" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="9.5" font-weight="700" fill="#0F766E">-annotated</text>
+    </g>
+    <text x="15" y="151" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#64748B">r-academic-plots · 自带学术主题与多配色画廊</text>
+  </g>
+
+  <!-- Bento 3 (Bottom-Left): Document Text-Layer Probe -->
+  <g transform="translate(552, 217)">
+    <rect x="0" y="0" width="294" height="167" rx="16" fill="url(#cardBg)" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="14" y="14" width="84" height="21" rx="6" fill="#EDE9FE" fill-opacity="1.0"/>
+    <text x="22" y="28.5" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="10" font-weight="700" fill="#6D28D9">PDF PROBE</text>
+    <text x="108" y="29" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">先探文字层，再定路线</text>
+
+    <g transform="translate(14, 44)">
+      <rect x="0" y="0" width="266" height="86" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="12" y="11" width="35" height="64" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/><text x="17" y="23" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="8.5" font-weight="700" fill="#64748B">P1</text><line x1="17" y1="32" x2="40" y2="32" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><line x1="17" y1="40" x2="35" y2="40" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><line x1="17" y1="48" x2="41" y2="48" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><line x1="17" y1="56" x2="33" y2="56" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><line x1="17" y1="64" x2="38" y2="64" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><rect x="53" y="11" width="35" height="64" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/><text x="58" y="23" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="8.5" font-weight="700" fill="#64748B">P2</text><line x1="58" y1="32" x2="81" y2="32" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><line x1="58" y1="40" x2="76" y2="40" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><line x1="58" y1="48" x2="82" y2="48" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><line x1="58" y1="56" x2="74" y2="56" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><line x1="58" y1="64" x2="79" y2="64" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><rect x="94" y="11" width="35" height="64" rx="4" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.1"/><text x="99" y="23" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="8.5" font-weight="700" fill="#64748B">P3</text><rect x="99" y="30" width="25" height="10" rx="2" fill="#0F766E" fill-opacity="0.8"/><rect x="99" y="44" width="18" height="10" rx="2" fill="#1D4ED8" fill-opacity="0.8"/><rect x="99" y="58" width="25" height="10" rx="2" fill="#6D28D9" fill-opacity="0.85"/>
+      <path d="M 136 30 H 154 M 150 26 L 155 30 L 150 34" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M 136 58 H 154 M 150 54 L 155 58 L 150 62" fill="none" stroke="#6D28D9" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="160" y="17" width="96" height="24" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="168" y="32.5" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="9.5" font-weight="700" fill="#0F766E">text · 保留页码</text>
+      <rect x="160" y="47" width="96" height="24" rx="6" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1"/>
+      <text x="168" y="62.5" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="9.5" font-weight="700" fill="#6D28D9">render · 看原页</text>
+    </g>
+    <text x="15" y="151" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#64748B">pdf-to-notes · 区分无文字层与空白，渲染非 OCR</text>
+  </g>
+
+  <!-- Bento 4 (Bottom-Right): Open Expansion Slot [N+1] -->
+  <g transform="translate(862, 217)">
+    <rect x="0" y="0" width="294" height="167" rx="16" fill="url(#cardBg)" stroke="#FCD34D" stroke-opacity="0.85" stroke-width="1.4" stroke-dasharray="7 5"/>
+    <rect x="14" y="14" width="96" height="21" rx="6" fill="#FEF3C7" fill-opacity="1.0"/>
+    <text x="22" y="28.5" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="10" font-weight="700" fill="#B45309">SLOT [N + 1]</text>
+    <text x="120" y="29" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">持续生长的开放插槽</text>
+
+    <g transform="translate(14, 44)">
+      <rect x="0" y="0" width="266" height="86" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-dasharray="4 3" stroke-width="1"/>
+      <circle cx="42" cy="43" r="22" fill="#FEF3C7" fill-opacity="0.45" stroke="#FCD34D" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <path d="M 42 34 V 52 M 33 43 H 51" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>
+
+      <rect x="78" y="12" width="176" height="19" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="87" y="25" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="9.5" font-weight="600" fill="#334155">+ New Agent Skill / Rule</text>
+
+      <rect x="78" y="34" width="176" height="19" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="87" y="47" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="9.5" font-weight="600" fill="#334155">+ Standalone CLI / Script</text>
+
+      <rect x="78" y="56" width="176" height="19" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="87" y="69" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', monospace" font-size="9.5" font-weight="600" fill="#334155">+ Whimsical Prototype</text>
+    </g>
+    <text x="15" y="151" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#64748B">即插即用 · 新增独立目录并在货架总表登记一行</text>
+  </g>
+</svg>

@@ -35,7 +35,7 @@ def make():
         ("02", BLUE, "Keep the page number.", ["Extracted notes can keep a link to their source page.", "Try the text and render commands on this same sample."]),
     ):
         page = box(0, 0, 320, 235, DARK) + box(19, 187, 24, 4, color)
-        page += text(19, 203, "PROTOTYPES   /   FIELD NOTES", 9, color, "F2")
+        page += text(19, 203, "QUODLIBET   /   FIELD NOTES", 9, color, "F2")
         page += text(19, 121, heading, 23, PALE, "F2")
         page += "".join(text(19, 89 - i * 15, part, 9, PALE) for i, part in enumerate(lines))
         streams.append(page + text(277, 18, number, 13, color, "F2"))
